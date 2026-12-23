@@ -5,6 +5,8 @@
 package compiler
 
 import (
+	"strings"
+
 	"github.com/drone-runners/drone-runner-docker/engine2/engine"
 	harness "github.com/drone/spec/dist/go"
 )
@@ -29,7 +31,7 @@ func convertStep(stage *harness.Stage, step *harness.Step) []*engine.Step {
 		dst := createRunStep(step, v)
 		dst.WorkingDir = "/gitness"
 		if len(v.Script) > 0 {
-			setupScript(dst, v.Script[0], "linux")
+			setupScript(dst, strings.Join(v.Script, "\n"), "linux")
 		}
 		return []*engine.Step{dst}
 	case *harness.StepBackground:
